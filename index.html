@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WOLFBYTE STUDIO // Impressão 3D &amp; Landing Pages</title>
+  <meta name="description"
+    content="Wolfbyte Studio — Engenharia digital, Landing Pages de alto impacto e Impressão 3D de alta precisão em Brasília-DF." />
+
+  <!-- Tipografia inspirada em estética futurista / Igloo.inc -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Preloader HUD -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-code">WOLFBYTE_OS // INITIALIZING 3D_ENGINE</div>
+      <div class="preloader-bar">
+        <span class="preloader-progress"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas 3D contínuo ao fundo (Three.js + fallback) -->
+  <canvas id="webgl-bg" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Barra de progresso do scroll -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress" class="scroll-progress-fill"></div>
+  </div>
+
+  <!-- Header HUD fixo -->
+  <header class="hud-header">
+    <div class="hud-header-inner">
+      <a href="#hero" class="brand" aria-label="Wolfbyte Studio Início">
+        <img src="assets/logo.png" alt="Wolfbyte Studio Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">WOLFBYTE</span>
+          <span class="brand-sub">STUDIO // BSB-DF</span>
+        </div>
+      </a>
+
+      <nav class="hud-nav" aria-label="Navegação principal">
+        <a href="#hero" class="nav-link active"><span>01</span> INÍCIO</a>
+        <a href="#services" class="nav-link"><span>02</span> SERVIÇOS</a>
+        <a href="#portfolio" class="nav-link"><span>03</span> PORTFÓLIO</a>
+        <a href="#contact" class="nav-link"><span>04</span> CONTATO</a>
+      </nav>
+
+      <div class="hud-status">
+        <span class="status-dot"></span>
+        <span class="status-label">SYS.ONLINE</span>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#hero" class="mobile-link">01 // INÍCIO</a>
+    <a href="#services" class="mobile-link">02 // SERVIÇOS</a>
+    <a href="#portfolio" class="mobile-link">03 // PORTFÓLIO</a>
+    <a href="#contact" class="mobile-link">04 // CONTATO</a>
+  </div>
+
+  <main>
+    <!-- 01. HERO MONOLITH -->
+    <section id="hero" class="section hero">
+      <div class="hero-backdrop-map" aria-hidden="true">
+        <img src="assets/map-brasilia-3.jpg" alt="" />
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal-on-load">
+          <div class="hud-tag">
+            <span class="tag-accent">●</span>
+            LAT 15.7986° S · LON 47.8825° W // BRASÍLIA
+          </div>
+
+          <h1 class="hero-title">
+            DO DIGITAL AO <span class="text-cyan">FÍSICO</span>.<br />
+            PRECISÃO EM <span class="text-amber">3D</span> &amp; WEB.
+          </h1>
+
+          <p class="hero-desc">
+            A <strong>Wolfbyte Studio</strong> projeta e fabrica peças em <strong>Impressão 3D</strong> de alta
+            definição e desenvolve <strong>Landing Pages</strong> cinematográficas para marcas que querem se destacar.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn-hud btn-primary">
+              <span>SOLICITAR ORÇAMENTO</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#portfolio" class="btn-hud btn-ghost">
+              <span>EXPLORAR PORTFÓLIO</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-val">0.1mm</span>
+              <span class="metric-lbl">PRECISÃO 3D</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">60 FPS</span>
+              <span class="metric-lbl">ANIMAÇÕES WEB</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">100%</span>
+              <span class="metric-lbl">SOB MEDIDA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-emblem reveal-on-load">
+          <div class="holo-frame" data-tilt>
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+            <div class="scan-line"></div>
+            <img src="assets/logo.png" alt="Wolfbyte Studio Emblem" class="hero-logo-img" />
+            <div class="holo-caption">
+              <span>ID: WLF-01</span>
+              <span>CORE // ACTIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#services" class="scroll-cue" aria-label="Rolar para serviços">
+        <span class="scroll-cue-text">SCROLL TO EXPLORE</span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- 02. SERVIÇOS -->
+    <section id="services" class="section services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">02 // ESPECIALIDADES</span>
+          <h2 class="section-title">SOLUÇÕES DE ALTA ENGENHARIA</h2>
+          <p class="section-subtitle">
+            Unimos prototipagem física e desenvolvimento web moderno em um único estúdio.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal" data-tilt>
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner br"></div>
+            <div class="service-num">01 / HARDWARE</div>
+            <h3>Impressão 3D Sob Demanda</h3>
+            <p>
+              Prototipagem funcional, peças técnicas, maquetes topográficas, action figures e acabamentos profissionais em
+              PLA, PETG, ABS e Resina.
+            </p>
+            <ul class="spec-list">
+              <li>Modelagem &amp; fatiamento otimizado</li>
+              <li>Peças personalizadas e reposição</li>
+              <li>Acabamento e pintura técnica</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal" data-tilt>
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner br"></div>
+            <div class="service-num">02 / SOFTWARE</div>
+            <h3>Landing Pages &amp; Sites</h3>
+            <p>
+              Páginas de alta conversão com estética futurista, animações acionadas por scroll, performance extrema e
+              design responsivo para qualquer tela.
+            </p>
+            <ul class="spec-list">
+              <li>Animações WebGL, CSS &amp; Scroll</li>
+              <li>SEO técnico &amp; carregamento rápido</li>
+              <li>Integração com WhatsApp e formulários</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal" data-tilt>
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner br"></div>
+            <div class="service-num">03 / STUDIO</div>
+            <h3>Identidade &amp; Protótipos</h3>
+            <p>
+              Transformamos sua ideia em um produto apresentável: do conceito visual e página de vendas até o protótipo
+              físico impresso em 3D.
+            </p>
+            <ul class="spec-list">
+              <li>Direção visual cyberpunk / clean</li>
+              <li>Consultoria técnica para makers</li>
+              <li>Entrega pronta para publicar</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. PORTFÓLIO ANIMADO (Scroll Storytelling) -->
+    <section id="portfolio" class="section portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">03 // ARQUIVO DE PROJETOS</span>
+          <h2 class="section-title">APRESENTAÇÃO INTERATIVA</h2>
+          <p class="section-subtitle">
+            Role a página para ativar as sequências visuais. Alterne entre as camadas do mapa de Brasília e explore o
+            holograma Predator.
+          </p>
+        </div>
+
+        <!-- SHOWCASE 1: MAPA DE BRASÍLIA (3 imagens com transição e scanner) -->
+        <div class="showcase-block reveal-clip" id="showcase-map">
+          <div class="showcase-media">
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+            <div class="scanner-sweep"></div>
+
+            <div class="map-stage">
+              <img src="assets/map-brasilia-1.jpg" alt="Mapa Tático de Brasília - Camada 1"
+                class="map-layer active" data-map="0" />
+              <img src="assets/map-brasilia-2.jpg" alt="Mapa Tático de Brasília - Setor 1"
+                class="map-layer" data-map="1" />
+              <img src="assets/map-brasilia-3.jpg" alt="Mapa Isométrico de Brasília - Eixo Monumental"
+                class="map-layer" data-map="2" />
+            </div>
+
+            <div class="stage-hud-bar">
+              <span id="map-coord">CAMADA 01 // PLANO PILOTO · SHCS / SHCN</span>
+              <span class="hud-badge">GEO-3D</span>
+            </div>
+          </div>
+
+          <div class="showcase-info">
+            <span class="showcase-kicker">PROJETO 01 // MAPEAMENTO &amp; IMPRESSÃO 3D</span>
+            <h3>Mapa Tático de Brasília</h3>
+            <p>
+              Visualização geoespacial estilizada da capital federal com destaque para o Eixo Monumental, Asas Sul e
+              Norte e Lago Paranoá — ideal para quadros decorativos, maquetes em relevo 3D e interfaces interativas.
+            </p>
+
+            <div class="layer-selector" role="tablist" aria-label="Selecionar camada do mapa">
+              <button type="button" class="layer-btn active" data-target="0"
+                data-label="CAMADA 01 // PLANO PILOTO · SHCS / SHCN">
+                01 · PLANO PILOTO
+              </button>
+              <button type="button" class="layer-btn" data-target="1"
+                data-label="CAMADA 02 // SETOR 1 · N 15°47' W 47°52'">
+                02 · SETOR 1
+              </button>
+              <button type="button" class="layer-btn" data-target="2"
+                data-label="CAMADA 03 // EIXO MONUMENTAL &amp; LAGO PARANOÁ">
+                03 · EIXO MONUMENTAL
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOWCASE 2: IDENTIDADE HOLOGRÁFICA (Lobo + Logo entrando juntos no scroll) -->
+        <div class="showcase-block reverse reveal-wolf" id="showcase-wolf">
+          <div class="showcase-media wolf-stage" data-tilt>
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+            <div class="scanner-sweep amber"></div>
+
+            <div class="wolf-holo-wrapper" id="wolf-parallax-stage">
+              <div class="holo-rings" aria-hidden="true"></div>
+              <img src="assets/wolf-predator.png" alt="Lobo Holográfico Wolfbyte Studio"
+                class="wolf-holo-img" />
+              <div class="wolf-logo-overlay">
+                <img src="assets/logo.png" alt="Wolfbyte Studio Logo" class="wolf-paired-logo" />
+              </div>
+            </div>
+
+            <div class="stage-hud-bar">
+              <span>WOLFBYTE // HOLOGRAMA DE IDENTIDADE</span>
+              <span class="hud-badge amber">SCROLL SYNC</span>
+            </div>
+          </div>
+
+          <div class="showcase-info">
+            <span class="showcase-kicker">ASSINATURA VISUAL // WOLFBYTE STUDIO</span>
+            <h3>Força &amp; Precisão Digital</h3>
+            <p>
+              Cada projeto nasce com identidade própria: unimos design futurista de alto impacto na web com fabricação
+              3D milimétrica para tirar suas ideias do papel.
+            </p>
+
+            <div class="tech-chips">
+              <span>IMPRESSÃO 3D</span>
+              <span>LANDING PAGES</span>
+              <span>PROTOTIPAGEM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. CONTATO -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">04 // CONEXÃO DIRETA</span>
+          <h2 class="section-title">INICIE SEU PROJETO</h2>
+          <p class="section-subtitle">
+            Envie sua ideia de peça 3D ou Landing Page. Preencha o formulário abaixo para testar o fluxo de contato.
+          </p>
+        </div>
+
+        <div class="contact-shell">
+          <!-- Overlay Holográfico do Mapa de Brasília ao abrir Contato -->
+          <div id="contact-map-holo" class="contact-map-holo" aria-hidden="true">
+            <img src="assets/map-brasilia-3.jpg" alt="" class="contact-holo-bg" />
+            <div class="contact-holo-laser"></div>
+            <div class="contact-holo-hud">
+              <div class="holo-ping">
+                <span class="ping-ring"></span>
+                <span class="ping-core"></span>
+              </div>
+              <span class="holo-kicker">RASTREANDO BASE OPERACIONAL</span>
+              <h4>BRASÍLIA — DF // BRASIL</h4>
+              <p>LAT 15.7986° S · LON 47.8825° W · ATENDIMENTO LOCAL &amp; REMOTO</p>
+              <div class="holo-scan-bar"><span></span></div>
+              <button type="button" id="skip-contact-scan" class="skip-scan-btn">
+                IR PARA O FORMULÁRIO ▸
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-layout">
+          <aside class="contact-panel reveal">
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner br"></div>
+            <div class="panel-top-row">
+              <h3>CANAIS DIRETOS</h3>
+              <button type="button" id="replay-contact-scan" class="replay-scan-btn" title="Ver animação do mapa de Brasília">
+                SCAN BSB ↻
+              </button>
+            </div>
+            <p class="panel-note">
+              Atendimento em <strong>Brasília-DF</strong> e projetos remotos para todo o Brasil.
+            </p>
+
+            <div class="contact-links">
+              <a href="mailto:contato@wolfbytestudio.com.br" class="contact-item">
+                <span class="item-kicker">E-MAIL</span>
+                <span class="item-value">contato@wolfbytestudio.com.br</span>
+              </a>
+              <a href="tel:+5561999999999" class="contact-item">
+                <span class="item-kicker">TELEFONE / WHATSAPP</span>
+                <span class="item-value">+55 (61) 99999-9999</span>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <span class="item-kicker">LINKEDIN</span>
+                <span class="item-value">linkedin.com/in/wolfbyte-studio</span>
+              </a>
+            </div>
+
+            <div class="panel-tip">
+              <span>TIP //</span> Substitua esses contatos pelos seus dados reais no <code>index.html</code> antes do
+              push final.
+            </div>
+          </aside>
+
+          <form id="contact-form" class="contact-form reveal" novalidate>
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">NOME COMPLETO</label>
+                <input type="text" id="name" name="name" placeholder="Seu nome" required />
+              </div>
+              <div class="field">
+                <label for="phone">TELEFONE / WHATSAPP</label>
+                <input type="tel" id="phone" name="phone" placeholder="(61) 99999-9999" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="email">E-MAIL</label>
+                <input type="email" id="email" name="email" placeholder="voce@email.com" required />
+              </div>
+              <div class="field">
+                <label for="linkedin">LINKEDIN</label>
+                <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/..." />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="service">SERVIÇO DE INTERESSE</label>
+              <select id="service" name="service">
+                <option value="Impressão 3D">Impressão 3D Sob Demanda</option>
+                <option value="Landing Page">Criação de Site / Landing Page</option>
+                <option value="Ambos">Impressão 3D + Landing Page</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">DESCRIÇÃO DO PROJETO</label>
+              <textarea id="message" name="message" rows="4"
+                placeholder="Descreva sua peça 3D, prazo ou objetivo da Landing Page..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-hud btn-primary btn-submit">
+              <span>ENVIAR TRANSMISSÃO</span>
+            </button>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hud-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 WOLFBYTE STUDIO // BRASÍLIA - DF</span>
+      <span class="footer-right">3D PRINTING &amp; WEB ENGINEERING</span>
+    </div>
+  </footer>
+
+  <!-- Three.js via CDN (com fallback automático em js/script.js se estiver offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
